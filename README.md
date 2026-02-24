@@ -1,4 +1,4 @@
-# AI Crop Price Prediction (Flask + ML)
+# Farmai (Flask + ML)
 
 This project predicts crop prices for India using a Flask app and a lightweight ML forecasting model.
 
@@ -19,4 +19,4 @@ This project predicts crop prices for India using a Flask app and a lightweight 
 - `templates/` - HTML templates
 - `static/` - CSS files
 - `data/india_profile.json` - India profile dataset
-- `AI_Crop_Price_Prediction_Project_PPT.pptx` - project presentation
+- `Farmai_Project_Presentation.pptx` - project presentation
