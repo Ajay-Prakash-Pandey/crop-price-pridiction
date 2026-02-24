@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Crop Price & Forecast Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="hero">
+    <h1>India Crop Price & Forecast Dashboard</h1>
+    <p>Enter crop details, get suggested current price, and 1-year future changes</p>
+    <p class="date-line">Updated: {{ updated_date }}</p>
+  </header>
+
+  <main class="container">
+    <section class="panel filters">
+      <h2>Input & Process (Saved To Database)</h2>
+      <form method="post" action="/" class="filter-grid">
+        <label>
+          Location (State / UT)
+          <select name="location">
+            <option value="all" {% if selected_state == 'all' %}selected{% endif %}>All States / UTs</option>
+            {% for state in states %}
+            <option value="{{ state }}" {% if selected_state == state %}selected{% endif %}>{{ state }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label>
+          Crop
+          <select name="crop">
+            <option value="all" {% if selected_crop == 'all' %}selected{% endif %}>All Crops</option>
+            {% for crop in crops %}
+            <option value="{{ crop }}" {% if selected_crop == crop %}selected{% endif %}>{{ crop }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label>
+          Climate Condition
+          <select name="climate_condition">
+            {% for condition in climate_conditions %}
+            <option value="{{ condition }}" {% if selected_condition == condition %}selected{% endif %}>{{ condition|replace('_',' ')|title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label>
+          Optional Market Price (Rs/Quintal)
+          <input type="number" name="entered_price" step="0.01" min="0" placeholder="Leave blank for auto-suggested price" />
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn">Process, Save & Predict</button>
+          <a href="/" class="btn ghost">Reset</a>
+        </div>
+      </form>
+
+      {% if analysis_result %}
+      <div class="notice">
+        <strong>{{ analysis_result.message }}</strong>
+        <div>Suggested Price: Rs {{ "{:,}".format(analysis_result.suggested_price) }}</div>
+        <div>Used For Prediction: Rs {{ "{:,}".format(analysis_result.used_price) }} ({{ analysis_result.source }})</div>
+        <div>Saved Record ID: {{ analysis_result.saved_id }}</div>
+      </div>
+      {% endif %}
+
+      {% if latest_saved %}
+      <div class="notice">
+        <strong>Latest Saved Input (Used for future prediction)</strong>
+        <div>ID: {{ latest_saved.id }} | Time: {{ latest_saved.observed_at }}</div>
+        <div>Location: {{ latest_saved.state }} ({{ latest_saved.region }}) | Crop: {{ latest_saved.crop }}</div>
+        <div>Condition: {{ latest_saved.climate_condition }} | Price: Rs {{ "{:,}".format(latest_saved.price_per_quintal|int) }}</div>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Current Crop Prices (India)</h2>
+      {% if price_summary.records == 0 %}
+      <p class="muted">No current price rows available for selected filters.</p>
+      {% else %}
+      <div class="price-card">
+        <div class="metric"><div class="label">Rows</div><div class="value">{{ price_summary.records }}</div></div>
+        <div class="metric"><div class="label">Avg Price / Quintal</div><div class="value">Rs {{ "{:,}".format(price_summary.avg_price_per_quintal) }}</div></div>
+        <div class="metric"><div class="label">Avg Price / Kg</div><div class="value">Rs {{ price_summary.avg_price_per_kg }}</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State / UT</th>
+              <th>Region</th>
+              <th>Climate Zone</th>
+              <th>Crop</th>
+              <th>Current Price / Quintal (Rs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in current_price_rows %}
+            <tr>
+              <td>{{ row.state }}</td>
+              <td>{{ row.region }}</td>
+              <td>{{ row.climate_zone }}</td>
+              <td>{{ row.crop }}</td>
+              <td>Rs {{ "{:,}".format(row.price_per_quintal) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>1-Year Future Price Forecast (12 Months)</h2>
+      <div class="prediction-summary">
+        <div class="metric"><div class="label">Forecast Scope</div><div class="value">{{ forecast_summary.state }}</div></div>
+        <div class="metric"><div class="label">Region</div><div class="value">{{ forecast_summary.region }}</div></div>
+        <div class="metric"><div class="label">Crop</div><div class="value">{{ forecast_summary.crop }}</div></div>
+        <div class="metric"><div class="label">Climate Condition</div><div class="value">{{ forecast_summary.climate_condition|replace('_',' ')|title }}</div></div>
+        <div class="metric"><div class="label">12-Month Avg</div><div class="value">Rs {{ "{:,}".format(forecast_summary.avg_price_per_quintal) }}</div></div>
+        <div class="metric"><div class="label">Predicted Yearly Change</div><div class="value">{{ forecast_summary.predicted_yearly_change_percent }}%</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Predicted Price / Quintal (Rs)</th>
+              <th>Monthly Change</th>
+              <th>Signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in forecast_rows %}
+            <tr>
+              <td>{{ row.month_name }} {{ row.year }}</td>
+              <td>Rs {{ "{:,}".format(row.predicted_price_per_quintal) }}</td>
+              <td>{% if row.monthly_change_pct is none %}-{% else %}{{ row.monthly_change_pct }}%{% endif %}</td>
+              <td><span class="signal {{ row.signal.css_class }}">{{ row.signal.label }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Saved Data Used For Future Prediction</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Time</th>
+              <th>State</th>
+              <th>Region</th>
+              <th>Crop</th>
+              <th>Condition</th>
+              <th>Price / Quintal (Rs)</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if recent_observations %}
+              {% for row in recent_observations %}
+              <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.observed_at }}</td>
+                <td>{{ row.state }}</td>
+                <td>{{ row.region }}</td>
+                <td>{{ row.crop }}</td>
+                <td>{{ row.climate_condition }}</td>
+                <td>{{ "{:,}".format(row.price_per_quintal|int) }}</td>
+                <td>{{ row.source }}</td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="8">No saved observations yet.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Yearly Production (Tonnes)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>State / UT</th>
+              <th>Region</th>
+              <th>Crop</th>
+              <th>Amount (Tonnes)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if production_rows %}
+              {% for row in production_rows %}
+              <tr>
+                <td>{{ row.year }}</td>
+                <td>{{ row.state }}</td>
+                <td>{{ row.region }}</td>
+                <td>{{ row.crop }}</td>
+                <td>{{ "{:,}".format(row.amount_tonnes) }}</td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="5">No production rows for selected filters.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{
+  "updated_date": "2026-02-24",
+  "regions": ["North", "South", "East", "West", "Central", "Northeast", "Islands"],
+  "climate_conditions": {
+    "normal": 1.0,
+    "drought": 1.14,
+    "excess_rain": 1.08,
+    "heatwave": 1.1,
+    "coldwave": 1.06
+  },
+  "climate_zone_multipliers": {
+    "Arid": 1.08,
+    "Semi-Arid": 1.03,
+    "Tropical Wet": 1.0,
+    "Tropical Dry": 1.04,
+    "Humid Subtropical": 0.99,
+    "Temperate": 1.01,
+    "Mountain": 1.05,
+    "Coastal": 0.98,
+    "Island Tropical": 1.02
+  },
+  "region_multipliers": {
+    "North": 1.02,
+    "South": 1.0,
+    "East": 0.99,
+    "West": 1.01,
+    "Central": 1.0,
+    "Northeast": 1.03,
+    "Islands": 1.04
+  },
+  "crops": {
+    "Wheat": {
+      "base_price_per_quintal": 2550,
+      "base_production_tonnes": 6200000,
+      "annual_price_growth": 0.038,
+      "production_growth": 0.021,
+      "seasonal_index": [0.97, 0.98, 1.0, 1.03, 1.06, 1.08, 1.07, 1.04, 1.01, 0.99, 0.97, 0.96]
+    },
+    "Rice": {
+      "base_price_per_quintal": 2950,
+      "base_production_tonnes": 7300000,
+      "annual_price_growth": 0.035,
+      "production_growth": 0.019,
+      "seasonal_index": [0.95, 0.96, 0.98, 1.0, 1.03, 1.06, 1.08, 1.07, 1.04, 1.01, 0.98, 0.96]
+    },
+    "Maize": {
+      "base_price_per_quintal": 2320,
+      "base_production_tonnes": 4100000,
+      "annual_price_growth": 0.033,
+      "production_growth": 0.022,
+      "seasonal_index": [0.98, 0.99, 1.0, 1.02, 1.04, 1.05, 1.03, 1.01, 1.0, 0.99, 0.98, 0.97]
+    },
+    "Sugarcane": {
+      "base_price_per_quintal": 360,
+      "base_production_tonnes": 12000000,
+      "annual_price_growth": 0.028,
+      "production_growth": 0.025,
+      "seasonal_index": [1.01, 1.0, 0.99, 0.98, 0.99, 1.0, 1.02, 1.03, 1.04, 1.03, 1.02, 1.01]
+    },
+    "Cotton": {
+      "base_price_per_quintal": 6600,
+      "base_production_tonnes": 1500000,
+      "annual_price_growth": 0.041,
+      "production_growth": 0.017,
+      "seasonal_index": [0.93, 0.94, 0.97, 1.0, 1.03, 1.06, 1.09, 1.1, 1.07, 1.03, 0.98, 0.95]
+    },
+    "Pulses": {
+      "base_price_per_quintal": 5800,
+      "base_production_tonnes": 2100000,
+      "annual_price_growth": 0.036,
+      "production_growth": 0.018,
+      "seasonal_index": [0.99, 1.0, 1.02, 1.03, 1.05, 1.06, 1.05, 1.03, 1.01, 1.0, 0.98, 0.97]
+    }
+  },
+  "states": [
+    {"name": "Andhra Pradesh", "region": "South", "climate_zone": "Tropical Wet", "agri_index": 1.08, "cost_index": 1.02},
+    {"name": "Arunachal Pradesh", "region": "Northeast", "climate_zone": "Mountain", "agri_index": 0.78, "cost_index": 1.05},
+    {"name": "Assam", "region": "Northeast", "climate_zone": "Humid Subtropical", "agri_index": 0.92, "cost_index": 1.01},
+    {"name": "Bihar", "region": "East", "climate_zone": "Humid Subtropical", "agri_index": 1.12, "cost_index": 0.97},
+    {"name": "Chhattisgarh", "region": "Central", "climate_zone": "Tropical Wet", "agri_index": 1.03, "cost_index": 0.98},
+    {"name": "Goa", "region": "West", "climate_zone": "Coastal", "agri_index": 0.62, "cost_index": 1.08},
+    {"name": "Gujarat", "region": "West", "climate_zone": "Semi-Arid", "agri_index": 1.06, "cost_index": 1.03},
+    {"name": "Haryana", "region": "North", "climate_zone": "Semi-Arid", "agri_index": 1.14, "cost_index": 1.04},
+    {"name": "Himachal Pradesh", "region": "North", "climate_zone": "Mountain", "agri_index": 0.72, "cost_index": 1.07},
+    {"name": "Jharkhand", "region": "East", "climate_zone": "Tropical Dry", "agri_index": 0.89, "cost_index": 0.99},
+    {"name": "Karnataka", "region": "South", "climate_zone": "Tropical Dry", "agri_index": 1.05, "cost_index": 1.01},
+    {"name": "Kerala", "region": "South", "climate_zone": "Coastal", "agri_index": 0.86, "cost_index": 1.09},
+    {"name": "Madhya Pradesh", "region": "Central", "climate_zone": "Semi-Arid", "agri_index": 1.2, "cost_index": 1.0},
+    {"name": "Maharashtra", "region": "West", "climate_zone": "Tropical Dry", "agri_index": 1.13, "cost_index": 1.02},
+    {"name": "Manipur", "region": "Northeast", "climate_zone": "Humid Subtropical", "agri_index": 0.74, "cost_index": 1.03},
+    {"name": "Meghalaya", "region": "Northeast", "climate_zone": "Humid Subtropical", "agri_index": 0.71, "cost_index": 1.04},
+    {"name": "Mizoram", "region": "Northeast", "climate_zone": "Humid Subtropical", "agri_index": 0.68, "cost_index": 1.04},
+    {"name": "Nagaland", "region": "Northeast", "climate_zone": "Mountain", "agri_index": 0.69, "cost_index": 1.03},
+    {"name": "Odisha", "region": "East", "climate_zone": "Tropical Wet", "agri_index": 1.01, "cost_index": 0.99},
+    {"name": "Punjab", "region": "North", "climate_zone": "Semi-Arid", "agri_index": 1.22, "cost_index": 1.05},
+    {"name": "Rajasthan", "region": "North", "climate_zone": "Arid", "agri_index": 0.96, "cost_index": 1.04},
+    {"name": "Sikkim", "region": "Northeast", "climate_zone": "Mountain", "agri_index": 0.61, "cost_index": 1.06},
+    {"name": "Tamil Nadu", "region": "South", "climate_zone": "Tropical Dry", "agri_index": 1.04, "cost_index": 1.03},
+    {"name": "Telangana", "region": "South", "climate_zone": "Tropical Dry", "agri_index": 1.02, "cost_index": 1.01},
+    {"name": "Tripura", "region": "Northeast", "climate_zone": "Humid Subtropical", "agri_index": 0.73, "cost_index": 1.02},
+    {"name": "Uttar Pradesh", "region": "North", "climate_zone": "Humid Subtropical", "agri_index": 1.25, "cost_index": 1.0},
+    {"name": "Uttarakhand", "region": "North", "climate_zone": "Mountain", "agri_index": 0.76, "cost_index": 1.05},
+    {"name": "West Bengal", "region": "East", "climate_zone": "Humid Subtropical", "agri_index": 1.09, "cost_index": 0.98},
+    {"name": "Andaman and Nicobar Islands", "region": "Islands", "climate_zone": "Island Tropical", "agri_index": 0.52, "cost_index": 1.12},
+    {"name": "Chandigarh", "region": "North", "climate_zone": "Semi-Arid", "agri_index": 0.34, "cost_index": 1.11},
+    {"name": "Dadra and Nagar Haveli and Daman and Diu", "region": "West", "climate_zone": "Coastal", "agri_index": 0.58, "cost_index": 1.08},
+    {"name": "Delhi", "region": "North", "climate_zone": "Semi-Arid", "agri_index": 0.29, "cost_index": 1.12},
+    {"name": "Jammu and Kashmir", "region": "North", "climate_zone": "Mountain", "agri_index": 0.81, "cost_index": 1.06},
+    {"name": "Ladakh", "region": "North", "climate_zone": "Mountain", "agri_index": 0.24, "cost_index": 1.15},
+    {"name": "Lakshadweep", "region": "Islands", "climate_zone": "Island Tropical", "agri_index": 0.18, "cost_index": 1.13},
+    {"name": "Puducherry", "region": "South", "climate_zone": "Coastal", "agri_index": 0.42, "cost_index": 1.09}
+  ]
+}
